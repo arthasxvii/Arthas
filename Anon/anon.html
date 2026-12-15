@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Анонимные посты</title>
+  <link rel="stylesheet" href="anon.css">
+</head>
+<body>
+
+  <header class="anon-header">
+    <a href="../Main/index.html" class="home-link">Главная</a>
+    <div class="page-badge">Анонимные посты</div>
+    <button type="button" id="authBtn" class="auth-btn">Вход</button>
+  </header>
+
+  <main class="anon-main">
+    <div class="anon-top-bar">
+      <form id="anonForm" class="anon-form">
+        <input type="text" id="anonInput" class="anon-input" placeholder="Напиши что-то анонимно...." required>
+        <button type="submit" id="sendAnonBtn" class="send-anon-btn">Отправить</button>
+      </form>
+
+      <button type="button" id="openRulesBtn" class="rules-btn">Правила</button>
+    </div>
+
+    <div id="anonPostsGrid" class="anon-posts-grid"></div>
+  </main>
+
+  <footer class="site-footer">
+    <p>Nickname, copyright?</p>
+  </footer>
+
+  <div id="rulesModal" class="modal-overlay hidden">
+    <div class="modal-box rules-modal-box">
+      <div class="modal-header">
+        <h3 class="modal-title">Правила страницы</h3>
+        <button type="button" id="closeRulesBtn" class="modal-close-btn">X</button>
+      </div>
+
+      <div id="rulesTextDisplay" class="rules-text-display"></div>
+
+      <div id="rulesAdminBar" class="rules-admin-bar hidden">
+        <button type="button" id="editRulesBtn" class="modal-submit-btn">Редактировать</button>
+      </div>
+
+      <form id="editRulesForm" class="modal-form hidden">
+        <textarea id="rulesTextarea" class="modal-textarea" placeholder="Напиши правила страницы..." required></textarea>
+        <button type="submit" class="modal-submit-btn">Сохранить</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="loginModal" class="modal-overlay hidden">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 class="modal-title">Вход</h3>
+        <button type="button" id="closeLoginBtn" class="modal-close-btn">X</button>
+      </div>
+      <form id="loginForm" class="modal-form">
+        <input type="text" id="adminEmail" class="modal-input modal-input-light" placeholder="Логин или Email" required>
+        <input type="password" id="adminPassword" class="modal-input modal-input-dark" placeholder="Пароль" required>
+        <button type="submit" class="modal-submit-btn">Войти</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="editModal" class="modal-overlay hidden">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 class="modal-title">Редактировать пост</h3>
+        <button type="button" id="closeEditBtn" class="modal-close-btn">X</button>
+      </div>
+      <form id="editForm" class="modal-form">
+        <input type="hidden" id="editPostId">
+        <textarea id="editPostText" class="modal-textarea" required></textarea>
+        <button type="submit" class="modal-submit-btn">Сохранить</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="anon.js"></script>
+</body>
+</html>

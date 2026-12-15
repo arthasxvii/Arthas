@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Творчество</title>
+  <link rel="stylesheet" href="creativity.css">
+</head>
+<body>
+
+  <header class="posts-header">
+    <a href="../Main/index.html" class="home-link">Главная</a>
+    <button type="button" id="creativityBadgeBtn" class="page-badge">Творчество</button>
+    <button type="button" id="authBtn" class="auth-btn">Выйти</button>
+  </header>
+
+  <main class="posts-main">
+    <div id="adminPostControls" class="admin-top-bar hidden">
+      <button type="button" id="openCreatePostBtn" class="create-post-btn">Новый пост</button>
+    </div>
+
+    <div id="postsGrid" class="posts-grid"></div>
+  </main>
+
+  <footer class="site-footer">
+    <p>Nickname, copyright?</p>
+  </footer>
+
+  <div id="postModal" class="modal-overlay hidden">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="postModalTitle" class="modal-title">Новый пост</h3>
+        <button type="button" id="closePostModalBtn" class="modal-close-btn">X</button>
+      </div>
+      <form id="postForm" class="modal-form">
+        <input type="hidden" id="editPostId">
+        <input type="text" id="postDateInput" class="modal-input modal-field-outlined" required>
+        <input type="file" id="postFileInput" class="modal-file-input" accept="image/*">
+        <input type="text" id="postImageUrlInput" class="modal-input modal-field-outlined" placeholder="Или ссылка на фото (необязательно)">
+        <textarea id="postTextInput" class="modal-textarea modal-field-outlined" placeholder="Текст поста (необязательно, если есть фото)..."></textarea>
+        <button type="submit" id="savePostBtn" class="modal-submit-btn">Опубликовать</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="creativity.js"></script>
+</body>
+</html>

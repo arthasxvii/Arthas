@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My biography</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="top-header">
+    <div class="header-container">
+      <div class="logo-column">
+        <a href="index.html" class="logo-box">My biography</a>
+        <div id="userStatusBadge" class="user-status-badge hidden"></div>
+      </div>
+
+      <nav class="nav-wrapper">
+        <div class="nav-row nav-top">
+          <button type="button" id="authBtn" class="nav-btn dark-btn">Вход</button>
+          <a href="../Main/index.html" class="nav-btn dark-btn">Главная</a>
+          <a href="../Anon/anon.html" class="nav-btn dark-btn">Напиши анонимно</a>
+          <a href="../Posts/posts.html" class="nav-btn dark-btn">Посты</a>
+        </div>
+
+        <div id="adminNavRow" class="nav-row nav-bottom hidden">
+          <button type="button" id="openAddUpdateBtn" class="nav-btn light-btn admin-only hidden">Обновление</button>
+          <button type="button" id="openAdminsBtn" class="nav-btn light-btn owner-only hidden">Новый админ</button>
+          <button type="button" id="openRequestsBtn" class="nav-btn light-btn owner-only hidden">Заявки</button>
+        </div>
+
+      </nav>
+    </div>
+
+    <div class="hero-intro">
+      <h1 class="welcome-title">Welcome to my bio!</h1>
+      <div id="bioTextBanner" class="text1-banner">Зовут Матвей. Занимаюсь фотографией,
+        а так в основном сижу дома и играю в любимые игры: Dota 2 и The Witcher 3: Wild Hunt.
+        Из фильмов, скорее всего, выделил бы «Бойцовский клуб».
+        Для тех, кому нужно, фотографирую на Sony ZV-E10.</div>
+      <button type="button" id="editBioBtn" class="u-ctrl-btn u-edit-btn bio-edit-btn admin-only hidden">Редактировать био</button>
+    </div>
+
+  </header>
+
+  <main class="main-content">
+    <section class="goals-section">
+      <h2 class="section-title">Мои цели на жизнь</h2>
+
+      <div class="goals-grid">
+        <div class="goal-card" style="background-image: url('../Images/1.jpg');">
+          <span class="goal-text">Счастье</span>
+        </div>
+
+        <div class="goal-card" style="background-image: url('../Images/2.jpg');">
+          <span class="goal-text">Деньги</span>
+        </div>
+
+        <div class="goal-card" style="background-image: url('../Images/3.jpg');">
+          <span class="goal-text">Рекламирую дилда</span>
+        </div>
+      </div>
+    </section>
+    <div class="creativity-entry-wrap">
+      <button type="button" id="openCreativityGateBtn" class="creativity-entry-btn">Моё творчество</button>
+    </div>
+
+
+    <section class="music-section">
+      <h2 class="music-title">Любимая музыка</h2>
+
+      <div class="music-grid">
+        <a href="https://music.youtube.com/@gruppacupsize" class="music-btn">Cupsize</a>
+        <a href="https://music.youtube.com/channel/UCRJ1roMc0LwuSJVz7o2fqnw" class="music-btn">Королевский XVII</a>
+        <a href="https://music.youtube.com/@SandyAlexG" class="music-btn">Alex G</a>
+      </div>
+    </section>
+
+    <section class="socials-section">
+      <h2 class="socials-title">Ссылки на мои аккаунты</h2>
+
+      <div class="socials-grid">
+        <a href="https://steamcommunity.com/profiles/76561199417990475" class="social-btn" style="background-image: url('../Images/steam.jpeg');">Steam</a>
+        <a href="https://discord.com/users/1468647876820340830" class="social-btn" style="background-image: url('../Images/discord.jpeg');">Discord</a>
+        <a href="https://t.me/oxtonXVII" class="social-btn" style="background-image: url('../Images/telegram.png');">Telegram</a>
+      </div>
+    </section>
+
+    <section class="near-goals-section">
+      <h2 class="section-title">Цели на ближайшее будущее</h2>
+
+      <div class="near-goals-grid">
+        <div class="near-goal-card" style="background-image: url('../Images/1.jpg');">
+          <span class="goal-text">Поступить в колледж</span>
+        </div>
+
+        <div class="near-goal-card" style="background-image: url('../Images/2.jpg');">
+          <span class="goal-text">Жить одному</span>
+        </div>
+
+        <div class="near-goal-card" style="background-image: url('../Images/3.jpg');">
+          <span class="goal-text">Сдать на права</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="updates-section">
+      <button type="button" id="updatesHeaderBtn" class="updates-badge">Обновления</button>
+
+      <div id="updatesGrid" class="updates-grid"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Arthas, copyright?</p>
+  </footer>
+
+  <div id="loginModal" class="modal-overlay hidden">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 class="modal-title">Вход</h3>
+        <button type="button" id="closeLoginBtn" class="modal-close-btn">X</button>
+      </div>
+      <form id="loginForm" class="modal-form">
+        <input type="text" id="adminEmail" class="modal-input modal-input-light" placeholder="Логин или Email" required>
+        <input type="password" id="adminPassword" class="modal-input modal-input-dark" placeholder="Пароль" required>
+        <button type="submit" class="nav-btn light-btn modal-submit-btn">Войти</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="updateModal" class="modal-overlay hidden">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="updateModalTitle" class="modal-title">Новое обновление</h3>
+        <button type="button" id="closeUpdateBtn" class="modal-close-btn">X</button>
+      </div>
+      <form id="updateForm" class="modal-form">
+        <input type="hidden" id="editUpdateId">
+        <input type="text" id="updateDateInput" class="modal-input modal-field-outlined" required>
+        <textarea id="updateText" class="modal-textarea modal-field-outlined" placeholder="Что обновилось..." required></textarea>
+        <button type="submit" id="saveUpdateBtn" class="nav-btn light-btn modal-submit-btn">Опубликовать</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="adminsModal" class="modal-overlay hidden">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 class="modal-title">Управление админами</h3>
+        <button type="button" id="closeAdminsBtn" class="modal-close-btn">X</button>
+      </div>
+      <form id="addAdminForm" class="modal-form">
+        <input type="text" id="newAdminLoginInput" class="modal-input modal-input-light" placeholder="Логин админа" required>
+        <input type="password" id="newAdminPassInput" class="modal-input modal-input-dark" placeholder="Пароль" required>
+        <button type="submit" class="nav-btn light-btn modal-submit-btn">Создать админа</button>
+      </form>
+      <div id="adminsList" class="admins-list"></div>
+    </div>
+  </div>
+  <div id="creativityGateModal" class="modal-overlay hidden">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 class="modal-title">Доступ к закрытым разделам</h3>
+        <button type="button" id="closeGateBtn" class="modal-close-btn">X</button>
+      </div>
+
+      <div class="gate-tabs">
+        <button type="button" id="tabGateLoginBtn" class="gate-tab-btn active">Вход</button>
+        <button type="button" id="tabGateRequestBtn" class="gate-tab-btn">Запросить доступ</button>
+      </div>
+
+      <form id="gateLoginForm" class="modal-form">
+        <input type="text" id="gateLoginInput" class="modal-input modal-input-light" placeholder="Логин" required>
+        <input type="password" id="gatePassInput" class="modal-input modal-input-dark" placeholder="Пароль" required>
+        <button type="submit" class="modal-submit-btn">Войти</button>
+      </form>
+
+      <form id="gateRequestForm" class="modal-form hidden">
+        <input type="text" id="reqLoginInput" class="modal-input modal-field-outlined" placeholder="Логин для входа" required>
+        <input type="password" id="reqPassInput" class="modal-input modal-input-light" placeholder="Пароль" required>
+        <input type="text" id="reqNameInput" class="modal-input modal-input-light" placeholder="Твоё имя" required>
+        <input type="text" id="reqWhereInput" class="modal-input modal-field-outlined" placeholder="Где мы с тобой знакомы?" required>
+        <input type="text" id="reqPetInput" class="modal-input modal-field-outlined" placeholder="Имя моего питомца" required>
+        <button type="submit" class="modal-submit-btn">Отправить заявку</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="requestsModal" class="modal-overlay hidden">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 class="modal-title">Заявки на доступ</h3>
+        <button type="button" id="closeRequestsBtn" class="modal-close-btn">X</button>
+      </div>
+      <div id="requestsList" class="requests-list"></div>
+    </div>
+  </div>
+
+  <div id="bioModal" class="modal-overlay hidden">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 class="modal-title">Редактировать био</h3>
+        <button type="button" id="closeBioModalBtn" class="modal-close-btn">X</button>
+      </div>
+      <form id="bioForm" class="modal-form">
+        <textarea id="bioTextarea" class="modal-textarea modal-field-outlined" placeholder="Напиши о себе..." required></textarea>
+        <button type="submit" class="modal-submit-btn">Сохранить</button>
+      </form>
+    </div>
+  </div>
+
+
+
+  <script src="script.js"></script>
+</body>
+</html>
