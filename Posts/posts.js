@@ -1,5 +1,6 @@
 const PROJECT_URL = 'https://' + 'wyjlsylvablgmthwdokl' + '.supabase.co';
 const API_KEY = 'sb_publishable_ux-WH7zEWLbC6nANoE2gbQ_nEnppGz8';
+const EYE_ICON_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>';
 
 let accessToken = localStorage.getItem('matsite_admin_token') || null;
 let isSubAdmin = localStorage.getItem('matsite_sub_admin') === 'true';
@@ -461,7 +462,7 @@ async function registerPostViews(posts) {
 
       const counterEl = document.getElementById('views-count-' + item.id);
       if (counterEl) {
-        counterEl.textContent = (item.views || 0) + 1;
+        counterEl.innerHTML = EYE_ICON_SVG + '<span>' + ((item.views || 0) + 1) + '</span>';
       }
     }
   }
@@ -570,7 +571,7 @@ async function loadPosts() {
       const viewsEl = document.createElement('div');
       viewsEl.className = 'post-views';
       viewsEl.id = 'views-count-' + item.id;
-      viewsEl.textContent = item.views || 0;
+      viewsEl.innerHTML = EYE_ICON_SVG + '<span>' + (item.views || 0) + '</span>';
       wrapper.appendChild(viewsEl);
 
       postsGrid.appendChild(wrapper);
