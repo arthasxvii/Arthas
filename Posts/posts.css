@@ -135,10 +135,19 @@ body {
   flex-wrap: wrap;
 }
 
-.post-card {
+.post-wrapper {
   flex: 0 1 calc((100% - 120px) / 3);
   min-width: 320px;
   max-width: 425px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.post-card {
+  flex: 1;
+  width: 100%;
   min-height: 405px;
   background-color: #141414;
   padding: 32px 28px 36px;
@@ -153,6 +162,13 @@ body {
 .post-card:hover {
   transform: scale(1.03);
   box-shadow: 0 14px 24px rgba(0, 0, 0, 0.55);
+}
+
+.post-views {
+  font-size: 20px;
+  color: #ffffff;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8);
+  user-select: none;
 }
 
 .post-meta {
@@ -499,7 +515,7 @@ body {
     justify-content: center;
   }
 
-  .post-card {
+  .post-wrapper {
     flex: none;
     width: 100%;
     max-width: 425px;
