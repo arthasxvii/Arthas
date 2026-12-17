@@ -312,8 +312,7 @@ async function deletePost(id) {
 
     if (!res.ok) throw new Error('Не удалось удалить пост');
     await loadAllData();
-
-      } catch (err) {
+  } catch (err) {
     alert(err.message);
   }
 }
@@ -434,6 +433,44 @@ async function deleteComment(id) {
   }
 }
 
+async function registerPostViews(posts) {
+  if (hasAnyAdminRights()) return;
+
+  let viewedIds = [];
+  try {
+    viewedIds = JSON.parse(localStorage.getItem('matsite_viewed_posts') || '[]');
+  } catch (e) {
+    viewedIds = [];
+  }
+
+  let hasNew = false;
+
+  for (const item of posts) {
+    if (!viewedIds.includes(item.id)) {
+      viewedIds.push(item.id);
+      hasNew = true;
+
+      fetch(PROJECT_URL + '/rest/v1/rpc/increment_post_view', {
+        method: 'POST',
+        headers: {
+          'apikey': API_KEY,
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ row_id: item.id })
+      }).catch(() => {});
+
+      const counterEl = document.getElementById('views-count-' + item.id);
+      if (counterEl) {
+        counterEl.textContent = (item.views || 0) + 1;
+      }
+    }
+  }
+
+  if (hasNew) {
+    localStorage.setItem('matsite_viewed_posts', JSON.stringify(viewedIds));
+  }
+}
+
 async function loadPosts() {
   if (!postsGrid) return {};
 
@@ -454,6 +491,10 @@ async function loadPosts() {
 
     displayPosts.forEach(item => {
       const num = postNumberMap[item.id];
+
+      const wrapper = document.createElement('div');
+      wrapper.className = 'post-wrapper';
+
       const card = document.createElement('div');
       card.className = 'post-card';
 
@@ -524,8 +565,18 @@ async function loadPosts() {
       }
 
       card.appendChild(footer);
-      postsGrid.appendChild(card);
+      wrapper.appendChild(card);
+
+      const viewsEl = document.createElement('div');
+      viewsEl.className = 'post-views';
+      viewsEl.id = 'views-count-' + item.id;
+      viewsEl.textContent = item.views || 0;
+      wrapper.appendChild(viewsEl);
+
+      postsGrid.appendChild(wrapper);
     });
+
+    registerPostViews(displayPosts);
 
     return postNumberMap;
   } catch (err) {
